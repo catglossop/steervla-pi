@@ -94,7 +94,7 @@ For large datasets you also add an RLDS dataset class (see `steervla_rlds_datase
 
 ### ABC bimanual sim (`pi05_gemma3_abc_sim`)
 
-Policy for the ABC simulator (https://github.com/amazon-far/abc): task prompt + current observation (scene camera, 2 wrist cameras, 14-D joint state), 30-step absolute-joint chunks at 30 Hz. Config in `training/misc/abc_sim_config.py`.
+Policy for the ABC simulator (https://github.com/amazon-far/abc): task prompt + current observation (scene camera, 2 wrist cameras, 14-D joint state), 30-step absolute-joint chunks at 30 Hz. Config in `training/misc/abc_sim_config.py`. Handover status, data paths and new-machine setup are in `README_steerpi.md`. Machine-specific paths come from `ABC_SIM_LEROBOT_ROOT` (converted shards) and `ABC_PYTHON` (ABC's venv).
 
 - **Data:** raw MCAP episodes (`/raid/datasets/data/sim/<task>/episode_*`) are converted once into LeRobot shards (`uv run --group abc examples/abc_sim/convert_abc_sim_to_lerobot.py`), resampled onto ABC's 30 Hz grid exactly like ABC's exporter. A deterministic uuid-hash split gives `train_*` / `val_*` shards, and `AbcSimDataset` stitches them. Prompts are the task name, or the per-episode directive from `randomization.json` for put_relative / grab_clutter / count_into_opaque_box / multi_drawer_search.
 - **Dropout** (`AbcSimDataConfig`): independent training-only probabilities for the prompt and each camera. It runs in `repack_transforms`, so never at inference. A dropped camera is zeroed and its image mask set False; a dropped prompt is `""`, which is how the unconditional policy is evaluated.

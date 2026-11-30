@@ -15,6 +15,7 @@ Data layout, following ABC's own exporter (``abc_minimal/export_mcap.py``):
 from collections.abc import Sequence
 import dataclasses
 import json
+import os
 import pathlib
 
 import numpy as np
@@ -51,6 +52,9 @@ TASKS: tuple[str, ...] = (
 # (and abc_sim's env sets the same directive on reset).
 DIRECTIVE_TASKS = ("put_relative", "grab_clutter", "count_into_opaque_box", "multi_drawer_search")
 
+# Where the converter writes by default (override with ABC_SIM_LEROBOT_ROOT).
+DEFAULT_LEROBOT_ROOT = "/raid/users/cglossop/datasets/abc_sim_lerobot"
+
 CAMERAS = ("top", "left_wrist", "right_wrist")
 ACTION_DIM = 14
 CHUNK_LENGTH = 30  # 30 steps @ 30 Hz = 1 s
@@ -84,7 +88,10 @@ class AbcSimLoaderConfig:
     """Options for :class:`AbcSimDataset`, carried on ``DataConfig.abc_sim``."""
 
     # Directory holding the converted LeRobot shards (train_NNNN / val_NNNN).
-    lerobot_root: str = "/raid/users/cglossop/datasets/abc_sim_lerobot"
+    # Directory holding the converted LeRobot shards; override per machine with ABC_SIM_LEROBOT_ROOT.
+    lerobot_root: str = dataclasses.field(
+        default_factory=lambda: os.environ.get("ABC_SIM_LEROBOT_ROOT", DEFAULT_LEROBOT_ROOT)
+    )
     # Restrict to these task names (None = all of TASKS).
     tasks: Sequence[str] | None = None
     chunk_length: int = CHUNK_LENGTH

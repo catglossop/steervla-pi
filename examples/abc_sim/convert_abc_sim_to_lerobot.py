@@ -34,7 +34,7 @@ IMAGE_SHAPE = (168, 224, 3)
 @dataclasses.dataclass
 class Args:
     raw_root: pathlib.Path = pathlib.Path("/raid/datasets/data/sim")
-    out_root: pathlib.Path = pathlib.Path("/raid/users/cglossop/datasets/abc_sim_lerobot")
+    out_root: pathlib.Path = pathlib.Path(abc.DEFAULT_LEROBOT_ROOT)
     workers: int = 64
     episodes_per_shard: int = 200
     # Held-out fraction (per mille), chosen by uuid hash within every task.

@@ -202,7 +202,10 @@ class AbcSimEval:
     # Also roll out with the task prompt dropped.
     unconditional: bool = False
     gpu: int = 7
-    abc_python: str = "/raid/users/cglossop/venvs/abc/bin/python"
+    # Python of ABC's own venv (see the ABC README section); override per machine with ABC_PYTHON.
+    abc_python: str = dataclasses.field(
+        default_factory=lambda: os.environ.get("ABC_PYTHON", "/raid/users/cglossop/venvs/abc/bin/python")
+    )
 
     def run(self, ctx: EvalContext) -> dict[str, float]:
         if jax.process_index() != 0:

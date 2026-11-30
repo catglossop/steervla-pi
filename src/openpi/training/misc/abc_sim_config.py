@@ -33,9 +33,8 @@ def get_abc_sim_configs():
                 max_token_len=128,
             ),
             data=AbcSimDataConfig(
-                loader=abc_sim_dataset.AbcSimLoaderConfig(
-                    lerobot_root="/raid/users/cglossop/datasets/abc_sim_lerobot",
-                ),
+                # Shard location: $ABC_SIM_LEROBOT_ROOT, else abc_sim_dataset.DEFAULT_LEROBOT_ROOT.
+                loader=abc_sim_dataset.AbcSimLoaderConfig(),
                 # Independent training-only dropout per conditioning input. Prompt dropout trains the
                 # unconditional policy that the "no_prompt" evals measure.
                 prompt_dropout=0.1,
